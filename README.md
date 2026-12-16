@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| KnowledgeDistillation | M01 perception.detection | supervised (labels) + teacher outputs | from_scratch | pass | 0.560 mean over 3 seeds (range 0.553 - 0.573) |
+| KnowledgeDistillation | M01 perception.detection | supervised (labels) + teacher outputs | from_scratch | pass | 0.564 mean over 4 seeds (range 0.553 - 0.578) |
 
 ## Method
 
@@ -23,6 +23,7 @@ Paper: Hinton, Vinyals & Dean, Distilling the Knowledge in a Neural Network (arX
 | kd_res10 | 777 | pass | mAP50_FL36_36cls | 0.553 | 13.841 -> 1.593 | 0.87 | sec_per_epoch=104.200, peak_vram_gb=0.880, params=8163769 |
 | kd_res10_s778 | 778 | pass | mAP50_FL36_36cls | 0.553 | 13.596 -> 1.601 | 0.87 | sec_per_epoch=104.000, peak_vram_gb=0.880, params=8163769 |
 | kd_res10_s779 | 779 | pass | mAP50_FL36_36cls | 0.573 | 13.556 -> 1.602 | 0.86 | sec_per_epoch=103.100, peak_vram_gb=0.880, params=8163769 |
+| kd_res10_s780 | 780 | pass | mAP50_FL36_36cls | 0.578 | 13.158 -> 1.585 | 0.90 | sec_per_epoch=107.900, peak_vram_gb=0.880, params=8163769 |
 
 Reference - student, labels only:
 
@@ -31,6 +32,7 @@ Reference - student, labels only:
 | student_res10 | 777 | pass | mAP50_FL36_36cls | 0.648 | 7.781 -> 0.879 | 0.67 | sec_per_epoch=79.300, peak_vram_gb=0.820, params=8163769 |
 | student_s778 | 778 | pass | mAP50_FL36_36cls | 0.578 | 8.041 -> 0.926 | 0.66 | sec_per_epoch=78.500, peak_vram_gb=0.820, params=8163769 |
 | student_s779 | 779 | pass | mAP50_FL36_36cls | 0.639 | 8.644 -> 0.873 | 0.66 | sec_per_epoch=78.800, peak_vram_gb=0.820, params=8163769 |
+| student_s780 | 780 | pass | mAP50_FL36_36cls | 0.633 | 7.619 -> 0.887 | 0.69 | sec_per_epoch=82.500, peak_vram_gb=0.820, params=8163769 |
 
 Reference - teacher (fp32 reference):
 
@@ -39,6 +41,7 @@ Reference - teacher (fp32 reference):
 | base_fp32 | 777 | pass | mAP50_FL36_36cls | 0.578 | 7.828 -> 0.908 | 0.83 | sec_per_epoch=98.600, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s778 | 778 | pass | mAP50_FL36_36cls | 0.607 | 7.858 -> 0.893 | 0.83 | sec_per_epoch=98.800, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s779 | 779 | pass | mAP50_FL36_36cls | 0.587 | 7.513 -> 0.915 | 0.81 | sec_per_epoch=97.000, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s780 | 780 | pass | mAP50_FL36_36cls | 0.591 | 7.302 -> 0.915 | 0.86 | sec_per_epoch=102.600, peak_vram_gb=0.840, params=14434489 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
@@ -51,7 +54,7 @@ S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x 
 ## Reproduce
 
 ```bash
-git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948
+git clone https://github.com/Statera-Workshop/OD_Image_1-Stage_CenterNet od_repo && git -C od_repo checkout f323948   # FL36 generator + detector code
 export P2_ROOT=$PWD/p2 P2_OD_REPO=$PWD/od_repo   # FL36: generate with od_repo/data_processing_fl36.py into $P2_ROOT/datasets
 cd code && python data_prep.py fl36c && python data_prep.py semseg   # derived FL36-C / FL36_SemSeg
 python det_train.py --method kd --name kd_res10 --epochs 30 --lr 0.0001 --teacher $P2_ROOT/results/base_fp32/model.pth
