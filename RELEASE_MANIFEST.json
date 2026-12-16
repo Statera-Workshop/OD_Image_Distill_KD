@@ -1,0 +1,11 @@
+{
+  "tag": "v1.0",
+  "assets": [
+    {
+      "file": "kd_res10_model.pth",
+      "run": "kd_res10",
+      "sha256": "90a70ae165b0c278836c86d3f76613ffdb3a02b0b76ad5fe6510a3b6c839f374",
+      "bytes": 32721894
+    }
+  ]
+}
