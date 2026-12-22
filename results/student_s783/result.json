@@ -1,0 +1,51 @@
+{
+  "model": "student_s783",
+  "group": "OPT",
+  "stage": "S-train",
+  "metric": "mAP50_FL36_36cls",
+  "value": 0.5876908209554821,
+  "baseline": 0.0,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.05
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-21 08:59:52",
+  "extra": {
+    "method": "student",
+    "args": {
+      "method": "student",
+      "name": "student_s783",
+      "epochs": 30,
+      "lr": 0.0001,
+      "img": 608,
+      "bs": 2,
+      "accum": 4,
+      "eval_bs": 4,
+      "workers": 4,
+      "pbn_images": 1600,
+      "calib_images": 256,
+      "prune_ratio": 0.3,
+      "rank": 8,
+      "alpha": 16,
+      "ewc_lambda": 0.01,
+      "ewc_images": 256,
+      "lwf_lambda": 1.0,
+      "kd_lambda": 1.0,
+      "buffer": 256,
+      "sizes": "416,512,608"
+    },
+    "params": 8163769,
+    "train_min": 40.7,
+    "sec_per_epoch": 81.5,
+    "recall": 0.703979462905234,
+    "peak_vram_gb": 0.82,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 7.821945284299242,
+  "last10_loss": 0.9053281716769561,
+  "steps": 61440,
+  "gpu_h": 0.683,
+  "end": "2026-12-21 09:40:52"
+}

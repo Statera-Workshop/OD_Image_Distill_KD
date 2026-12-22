@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) Phase 2 series of the Statera Worki
 
 | item | function (Taxonomy v0.8) | learning paradigm | evidence_level | S verdict (seed 777) | value |
 |---|---|---|---|---|---|
-| KnowledgeDistillation | M01 perception.detection | supervised (labels) + teacher outputs | from_scratch | pass | 0.569 mean over 6 seeds (range 0.553 - 0.591) |
+| KnowledgeDistillation | M01 perception.detection | supervised (labels) + teacher outputs | from_scratch | pass | 0.566 mean over 8 seeds (range 0.553 - 0.591) |
 
 ## Method
 
@@ -26,6 +26,8 @@ Paper: Hinton, Vinyals & Dean, Distilling the Knowledge in a Neural Network (arX
 | kd_res10_s780 | 780 | pass | mAP50_FL36_36cls | 0.578 | 13.158 -> 1.585 | 0.90 | sec_per_epoch=107.900, peak_vram_gb=0.880, params=8163769 |
 | kd_res10_s781 | 781 | pass | mAP50_FL36_36cls | 0.563 | 13.089 -> 1.636 | 0.90 | sec_per_epoch=107.300, peak_vram_gb=0.880, params=8163769 |
 | kd_res10_s782 | 782 | pass | mAP50_FL36_36cls | 0.591 | 13.510 -> 1.592 | 0.89 | sec_per_epoch=106.500, peak_vram_gb=0.880, params=8163769 |
+| kd_res10_s783 | 783 | pass | mAP50_FL36_36cls | 0.564 | 13.883 -> 1.593 | 0.90 | sec_per_epoch=107.100, peak_vram_gb=0.880, params=8163769 |
+| kd_res10_s784 | 784 | pass | mAP50_FL36_36cls | 0.553 | 13.386 -> 1.592 | 0.89 | sec_per_epoch=106.100, peak_vram_gb=0.880, params=8163769 |
 
 Reference - student, labels only:
 
@@ -37,6 +39,8 @@ Reference - student, labels only:
 | student_s780 | 780 | pass | mAP50_FL36_36cls | 0.633 | 7.619 -> 0.887 | 0.69 | sec_per_epoch=82.500, peak_vram_gb=0.820, params=8163769 |
 | student_s781 | 781 | pass | mAP50_FL36_36cls | 0.654 | 7.649 -> 0.882 | 0.69 | sec_per_epoch=82.200, peak_vram_gb=0.820, params=8163769 |
 | student_s782 | 782 | pass | mAP50_FL36_36cls | 0.628 | 7.386 -> 0.893 | 0.68 | sec_per_epoch=81.200, peak_vram_gb=0.820, params=8163769 |
+| student_s783 | 783 | pass | mAP50_FL36_36cls | 0.588 | 7.822 -> 0.905 | 0.68 | sec_per_epoch=81.500, peak_vram_gb=0.820, params=8163769 |
+| student_s784 | 784 | pass | mAP50_FL36_36cls | 0.635 | 7.936 -> 0.880 | 0.68 | sec_per_epoch=81.600, peak_vram_gb=0.820, params=8163769 |
 
 Reference - teacher (fp32 reference):
 
@@ -48,6 +52,8 @@ Reference - teacher (fp32 reference):
 | base_fp32_s780 | 780 | pass | mAP50_FL36_36cls | 0.591 | 7.302 -> 0.915 | 0.86 | sec_per_epoch=102.600, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s781 | 781 | pass | mAP50_FL36_36cls | 0.640 | 7.760 -> 0.852 | 0.86 | sec_per_epoch=102.600, peak_vram_gb=0.840, params=14434489 |
 | base_fp32_s782 | 782 | pass | mAP50_FL36_36cls | 0.568 | 7.293 -> 0.925 | 0.84 | sec_per_epoch=100.500, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s783 | 783 | pass | mAP50_FL36_36cls | 0.601 | 7.605 -> 0.879 | 0.84 | sec_per_epoch=100.400, peak_vram_gb=0.840, params=14434489 |
+| base_fp32_s784 | 784 | pass | mAP50_FL36_36cls | 0.605 | 8.330 -> 0.880 | 0.85 | sec_per_epoch=100.900, peak_vram_gb=0.840, params=14434489 |
 
 S verdict rule: completed; training loss of the last 10 % of the steps <= 0.8 x the first 10 % (1.05 for a fine-tune that starts from a converged model, 0.95-1.0 for adaptation); value >= the job's minimum (stored in `results/<run>/result.json`). `loss.jsonl` holds every step.
 
