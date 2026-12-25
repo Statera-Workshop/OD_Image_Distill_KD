@@ -1,0 +1,74 @@
+Train images 4096  batches/epoch 2048  trainable 8,163,769  lr 0.0001  amp False
+epoch 01/30 loss 18.1644 80s  ETA 39 min
+epoch 02/30 loss 2.8667 81s  ETA 38 min
+epoch 03/30 loss 2.4977 81s  ETA 36 min
+epoch 04/30 loss 2.3790 82s  ETA 35 min
+epoch 05/30 loss 2.2870 82s  ETA 34 min
+epoch 06/30 loss 2.0788 82s  ETA 33 min
+epoch 07/30 loss 1.9394 82s  ETA 31 min
+epoch 08/30 loss 1.8624 82s  ETA 30 min
+epoch 09/30 loss 1.8105 82s  ETA 29 min
+epoch 10/30 loss 1.7669 82s  ETA 27 min
+epoch 11/30 loss 1.7138 82s  ETA 26 min
+epoch 12/30 loss 1.6461 82s  ETA 24 min
+epoch 13/30 loss 1.5573 82s  ETA 23 min
+epoch 14/30 loss 1.4797 82s  ETA 22 min
+epoch 15/30 loss 1.4004 82s  ETA 20 min
+epoch 16/30 loss 1.3310 82s  ETA 19 min
+epoch 17/30 loss 1.2682 82s  ETA 18 min
+epoch 18/30 loss 1.2299 82s  ETA 16 min
+epoch 19/30 loss 1.1854 82s  ETA 15 min
+epoch 20/30 loss 1.1567 82s  ETA 14 min
+epoch 21/30 loss 1.1114 82s  ETA 12 min
+epoch 22/30 loss 1.0876 82s  ETA 11 min
+epoch 23/30 loss 1.0554 82s  ETA 10 min
+epoch 24/30 loss 1.0272 82s  ETA 8 min
+epoch 25/30 loss 1.0103 82s  ETA 7 min
+epoch 26/30 loss 0.9781 82s  ETA 5 min
+epoch 27/30 loss 0.9500 82s  ETA 4 min
+epoch 28/30 loss 0.9334 82s  ETA 3 min
+epoch 29/30 loss 0.9058 82s  ETA 1 min
+epoch 30/30 loss 0.8983 82s  ETA 0 min
+PreciseBN    : 18 BN layers re-estimated on 1600 training images (10 s)
+
+FL36 test (1024 images)  (IoU >= 0.5)
+class               AP    AP11       P       R     #GT    #Det
+tshirt          0.6771  0.6553  0.2081  0.8021     192     740
+trouser         0.9662  0.9091  0.0960  0.9669     181    1822
+pullover        0.4800  0.5040  0.2171  0.8155     168     631
+dress           0.6557  0.6196  0.2115  0.7868     197     733
+coat            0.3380  0.3199  0.3894  0.4972     177     226
+sandal          0.8309  0.7959  0.3102  0.8606     208     577
+shirt           0.0555  0.0827  0.0780  0.1229     179     282
+sneaker         0.8049  0.7778  0.2664  0.8488     172     548
+bag             0.8769  0.8151  0.5016  0.8827     179     315
+ankle_boot      0.8699  0.8051  0.2316  0.8889     198     760
+A               0.3921  0.3856  0.3687  0.4848     165     217
+B               0.3154  0.3172  0.1440  0.6111     198     840
+C               0.5434  0.5417  0.4237  0.6510     192     295
+D               0.1359  0.1632  0.0288  0.2809     178    1737
+E               0.7972  0.7648  0.4566  0.8579     190     357
+F               0.8827  0.8671  0.0487  0.9314     175    3344
+G               0.1912  0.2105  0.2614  0.3920     176     264
+H               0.7389  0.7077  0.0557  0.8154     195    2857
+I               0.5058  0.5087  0.0296  0.6667     177    3984
+J               0.5490  0.5443  0.1227  0.7045     176    1011
+K               0.2866  0.3016  0.2240  0.3737     190     317
+L               0.3775  0.3965  0.2585  0.5440     182     383
+M               0.8649  0.8168  0.2872  0.8671     158     477
+N               0.5767  0.5556  0.4264  0.6762     210     333
+O               0.8203  0.7612  0.5162  0.8983     177     308
+P               0.5789  0.5714  0.1694  0.8053     190     903
+Q               0.1552  0.1675  0.1150  0.3163     196     539
+R               0.3873  0.3844  0.3297  0.4688     192     273
+S               0.5186  0.4884  0.3341  0.6976     205     428
+T               0.9124  0.8797  0.2463  0.9485     194     747
+U               0.5181  0.5106  0.2606  0.6796     181     472
+V               0.8280  0.8095  0.2386  0.9327     208     813
+W               0.9380  0.9046  0.2062  0.9444     198     907
+X               0.5363  0.5190  0.3056  0.7962     157     409
+Y               0.7266  0.7023  0.0787  0.8434     198    2122
+Z               0.7120  0.6704  0.2278  0.7947     190     663
+mean            0.5929  0.5760  0.2409  0.7071
+Inference speed incl. post-process: 169.4 img/s
+RESULT student_s787: mAP50_FL36_36cls=0.5928812308622927 status=ok 
